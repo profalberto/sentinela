@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f3f3">
+  <meta name="author" content="InforSegNetwork — Antônio Alberto Sena dos Santos">
+  <meta name="description" content="Central pública de abertura e acompanhamento de chamados do SENTINELA. Desenvolvida pela InforSegNetwork.">
+  <title>SENTINELA · Abrir chamado de TI</title>
+  <link rel="stylesheet" href="/static/css/styles.css?v=30">
+</head>
+<body class="public-page">
+  <!-- Sprite de ícones (subset) -->
+  <svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7Z"/><path d="M9 7v10M15 7v10"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16 9.5"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.7 2.7L16 9.2"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.2"/><path d="M5.5 15.5H4.8A1.8 1.8 0 0 1 3 13.7V4.8A1.8 1.8 0 0 1 4.8 3h8.9a1.8 1.8 0 0 1 1.8 1.8v.7"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></symbol>
+      <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m20.4 11.6-8.9 8.9a5.4 5.4 0 0 1-7.6-7.6l9.6-9.6a3.6 3.6 0 0 1 5.1 5.1l-9.4 9.4a1.8 1.8 0 0 1-2.6-2.6l8.7-8.7"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m21.5 2.5-9.4 19-2.6-7.5-7.5-2.6 19.5-8.9Z"/><path d="M21.5 2.5 9.5 14"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><circle cx="8.5" cy="9" r="1.8"/><path d="m3.5 17 5.2-5.2a2 2 0 0 1 2.8 0L21 21"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6M19 5.5l1.5 1.5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.6 8.4 9.2 9.2 0 0 1-4.1-1L3 20.5l1.6-4.9a9.2 9.2 0 0 1-1-4.1A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v6c0 5-3.4 8.8-8 10.5C7.4 20.8 4 17 4 12V6l8-3.5Z"/><path d="m8.5 12 2.4 2.5 4.6-5"/></symbol>
+      <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="12.5" width="4" height="6" rx="1.6"/><rect x="17.5" y="12.5" width="4" height="6" rx="1.6"/><path d="M20 18.5v.5a3 3 0 0 1-3 3h-4"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/><path d="m5.5 4.5-2.5 8.5M18.5 4.5l2.5 8.5"/><path d="M8 4.5h8L18.5 13"/></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.9L3 17.9a2.1 2.1 0 0 0 3 3l5.7-5.7a4.5 4.5 0 0 0 5.9-6l-2.9 2.9-2.9-2.9 2.9-2.9Z"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9.5" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.4 12.2h11.6L21 7H6"/></symbol>
+      <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="m12 2.5 2.6 1.9 3.2-.2.9 3.1 2.5 2-1.3 2.9 1.3 2.9-2.5 2-.9 3.1-3.2-.2L12 21.5l-2.6-1.9-3.2.2-.9-3.1-2.5-2L4.1 11 2.8 8.1l2.5-2 .9-3.1 3.2.2L12 2.5Z"/><path d="m8.5 11.5 2.3 2.3 4.7-4.7"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l1-8Z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="win-window">
+    <div class="win-titlebar">
+      <div class="win-app">
+        <span class="win-app-icon"><svg><use href="#i-ticket"/></svg></span>
+        <div class="win-app-copy">
+          <strong>Central de Chamados de TI</strong>
+          <span id="company-name">SuperMercado Dona Novinha</span>
+        </div>
+      </div>
+      <div class="win-controls" aria-hidden="true"><span></span><span></span><span class="close"></span></div>
+    </div>
+
+    <div class="win-toolbar">
+      <div class="win-crumbs"><span class="win-live"></span> Suporte <span class="sep">›</span> Abertura de chamado</div>
+      <button class="win-btn" type="button" data-lookup>
+        <svg><use href="#i-search"/></svg> Acompanhar chamado
+      </button>
+    </div>
+
+    <main class="win-content">
+      <header class="pub-hero">
+        <span class="pub-hero-icon"><svg><use href="#i-headset"/></svg></span>
+        <div class="pub-hero-copy">
+          <h1>Como podemos ajudar?</h1>
+          <p>Abra um chamado para a equipe de TI. Ao enviar, você recebe um código e pode acompanhar cada etapa por aqui.</p>
+        </div>
+        <div class="pub-hero-badges">
+          <span><svg><use href="#i-timer"/></svg> Prazo de 48h</span>
+          <span><svg><use href="#i-mail"/></svg> Retorno por e-mail</span>
+        </div>
+      </header>
+
+      <form id="ticket-form" class="pub-form" novalidate>
+        <section class="pub-section">
+          <div class="pub-section-head">
+            <span class="pub-step-num">1</span>
+            <div><strong>Seus dados</strong><small>Quem está abrindo o chamado</small></div>
+          </div>
+          <div class="pub-grid">
+            <label class="pub-field">
+              <span>Nome completo <b>*</b></span>
+              <input name="requester_name" required maxlength="120" placeholder="Seu nome" autocomplete="name">
+            </label>
+            <label class="pub-field">
+              <span>Setor</span>
+              <select name="requester_sector" id="sector-select">
+                <option value="">Selecione o setor</option>
+              </select>
+            </label>
+            <label class="pub-field">
+              <span>E-mail</span>
+              <input name="requester_email" type="email" maxlength="160" placeholder="voce@empresa.com" autocomplete="email">
+            </label>
+            <label class="pub-field">
+              <span>Telefone / WhatsApp</span>
+              <input name="requester_phone" maxlength="40" placeholder="(92) 99999-9999" autocomplete="tel">
+            </label>
+          </div>
+        </section>
+
+        <section class="pub-section">
+          <div class="pub-section-head">
+            <span class="pub-step-num">2</span>
+            <div><strong>Detalhes do chamado</strong><small>Conte o que está acontecendo</small></div>
+          </div>
+          <div class="pub-grid">
+            <div class="pub-field full">
+              <span>Prioridade</span>
+              <div class="prio-options">
+                <label class="prio-option">
+                  <input type="radio" name="priority" value="normal" checked>
+                  <span class="prio-card"><svg><use href="#i-info"/></svg><strong>Normal</strong><small>Pode aguardar o fluxo padrão</small></span>
+                </label>
+                <label class="prio-option">
+                  <input type="radio" name="priority" value="urgente">
+                  <span class="prio-card urgent"><svg><use href="#i-zap"/></svg><strong>Urgente</strong><small>Afeta a operação agora</small></span>
+                </label>
+              </div>
+            </div>
+            <label class="pub-field">
+              <span>Categoria</span>
+              <select name="category">
+                <option value="suporte">Suporte / problema</option>
+                <option value="solicitacao">Solicitação</option>
+                <option value="compra">Compra de equipamento</option>
+              </select>
+            </label>
+            <label class="pub-field">
+              <span>Equipamento / local</span>
+              <input name="equipment" maxlength="120" placeholder="Ex.: PDV 05, Sala da gerência">
+            </label>
+            <label class="pub-field full">
+              <span>Assunto <b>*</b></span>
+              <input name="subject" required maxlength="200" placeholder="Resumo do problema ou pedido">
+            </label>
+            <label class="pub-field full">
+              <span>Descrição</span>
+              <textarea name="description" rows="4" maxlength="4000" placeholder="Detalhe o ocorrido, mensagens de erro e o impacto no trabalho"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="pub-section">
+          <div class="pub-section-head">
+            <span class="pub-step-num optional">3</span>
+            <div><strong>Compra de equipamento</strong><small>Opcional — marque se precisar de aquisição</small></div>
+          </div>
+          <div class="pub-grid">
+            <label class="pub-check full">
+              <input type="checkbox" name="purchase_requested" id="purchase-toggle">
+              <span class="pub-check-box"></span>
+              <span class="pub-check-copy"><strong>Solicitar compra de equipamento</strong><small>Notebook, impressora, peças, periféricos...</small></span>
+            </label>
+            <label class="pub-field full" id="purchase-details-field" hidden>
+              <span>Detalhes da compra</span>
+              <textarea name="purchase_details" rows="2" maxlength="2000" placeholder="Equipamento, quantidade e justificativa"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <div class="pub-submit">
+          <p class="pub-consent"><svg><use href="#i-shield"/></svg> Seus dados são usados apenas para o atendimento interno.</p>
+          <button class="win-primary" type="submit" id="submit-btn">
+            <svg><use href="#i-send"/></svg> Abrir chamado
+          </button>
+        </div>
+      </form>
+
+      <div id="result" class="public-result hidden" aria-live="polite"></div>
+
+      <aside class="pub-help">
+        <div class="pub-help-icon"><svg><use href="#i-search"/></svg></div>
+        <div>
+          <strong>Já abriu um chamado?</strong>
+          <p>Acompanhe o andamento informando seu e-mail ou o código recebido.</p>
+        </div>
+        <button class="win-btn" type="button" data-lookup>Acompanhar chamado</button>
+      </aside>
+    </main>
+
+    <footer class="win-statusbar">
+      <span><span class="win-live"></span> Sistema disponível</span>
+      <span class="win-credit">InforSegNetwork · CNPJ 27.065.914/0001-97</span>
+      <span>SENTINELA · Central de atendimento</span>
+    </footer>
+  </div>
+
+  <button class="pub-fab" type="button" data-lookup aria-label="Acompanhar chamado" title="Acompanhar chamado">
+    <svg><use href="#i-search"/></svg>
+  </button>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script type="module" src="/static/js/chamado.js?v=30"></script>
+</body>
+</html>

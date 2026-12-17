@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="tituloSentinela">
+  <title id="tituloSentinela">Sentinela: escudo com cadeado protegendo a rede, satélite, nós de conexão e o rio Amazonas</title>
+
+  <!-- Fundo -->
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <!-- Nós de rede (direita) -->
+  <g stroke="#c9ced6" stroke-width="1.6" fill="none">
+    <path d="M612 214 706 152 782 196 826 166"/>
+    <path d="M612 264 744 246 826 166"/>
+    <path d="M744 246 792 306 862 286"/>
+    <path d="M706 152 716 96"/>
+  </g>
+  <g fill="#d90429">
+    <circle cx="706" cy="152" r="7"/>
+    <circle cx="744" cy="246" r="6"/>
+    <circle cx="792" cy="306" r="5"/>
+    <circle cx="862" cy="286" r="4.5"/>
+    <circle cx="716" cy="96" r="4"/>
+  </g>
+  <g fill="#1b1d22">
+    <circle cx="782" cy="196" r="5"/>
+    <circle cx="826" cy="166" r="4.5"/>
+  </g>
+
+  <!-- Satélite -->
+  <g transform="translate(118 92) rotate(-16)">
+    <rect x="-22" y="-14" width="44" height="28" rx="6" fill="#1b1d22"/>
+    <rect x="-72" y="-10" width="46" height="20" rx="3" fill="#d90429"/>
+    <rect x="26" y="-10" width="46" height="20" rx="3" fill="#d90429"/>
+    <g stroke="#ffffff" stroke-width="1.4" opacity="0.75">
+      <path d="M-64-10v20M-56-10v20M-48-10v20M34-10v20M42-10v20M50-10v20"/>
+    </g>
+    <path d="M0-14v-6" stroke="#1b1d22" stroke-width="2.4"/>
+    <circle cx="0" cy="-24" r="5" fill="#1b1d22"/>
+  </g>
+  <g fill="none" stroke="#d90429" stroke-width="2.2" stroke-linecap="round">
+    <path d="M133 150a34 34 0 0 1 30 40"/>
+    <path d="M120 164a52 52 0 0 1 44 60"/>
+    <path d="M107 178a70 70 0 0 1 58 80" opacity="0.55"/>
+  </g>
+
+  <!-- Órbita -->
+  <ellipse cx="480" cy="278" rx="286" ry="74" transform="rotate(-13 480 278)" fill="none" stroke="#d90429" stroke-width="3" opacity="0.9"/>
+  <circle cx="726" cy="214" r="6" fill="#d90429"/>
+
+  <!-- Escudo -->
+  <path d="M480 92 636 146v154c0 84-68 138-156 168-88-30-156-84-156-168V146Z" fill="#ffffff" stroke="#1b1d22" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M480 122 606 166v132c0 66-54 111-126 138-72-27-126-72-126-138V166Z" fill="#1b1d22"/>
+
+  <!-- Circuito interno -->
+  <g stroke="#5b6068" stroke-width="1.6" fill="none">
+    <path d="M394 322h-26v-42h-20M566 322h26v-42h20M394 196h-26v30M566 196h26v30"/>
+  </g>
+  <g fill="#d90429">
+    <circle cx="348" cy="280" r="3.4"/>
+    <circle cx="612" cy="280" r="3.4"/>
+    <circle cx="368" cy="226" r="3"/>
+    <circle cx="592" cy="226" r="3"/>
+  </g>
+
+  <!-- Cadeado -->
+  <path d="M454 278v-18a26 26 0 0 1 52 0v18" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+  <rect x="438" y="276" width="84" height="72" rx="11" fill="#ffffff"/>
+  <circle cx="480" cy="304" r="9" fill="#1b1d22"/>
+  <rect x="476" y="308" width="8" height="18" rx="4" fill="#1b1d22"/>
+
+  <!-- Rio e mata -->
+  <path d="M0 470c46-16 84-16 122 0s84 16 126 0 86-16 128 0 86 16 126 0 86-16 128 0 86 16 126 0 86-16 124 0" fill="none" stroke="#c3cad2" stroke-width="2"/>
+  <path d="M0 492c46-14 84-14 122 0s84 14 126 0 86-14 128 0 86 14 126 0 86-14 128 0 86 14 126 0 86-14 124 0" fill="none" stroke="#e1e5ea" stroke-width="2"/>
+  <g fill="#dfe3e8">
+    <path d="M52 462l14-24 14 24Z"/><path d="M86 462l18-30 18 30Z"/><path d="M132 462l13-22 13 22Z"/>
+    <path d="M788 462l16-28 16 28Z"/><path d="M826 462l13-22 13 22Z"/><path d="M860 462l18-30 18 30Z"/>
+  </g>
+
+  <!-- Barco -->
+  <g transform="translate(690 452)">
+    <path d="M0 18h70l-9 14H9Z" fill="#1b1d22"/>
+    <rect x="24" y="0" width="26" height="16" rx="2" fill="#ffffff" stroke="#1b1d22" stroke-width="2"/>
+    <path d="M12 18h50" stroke="#d90429" stroke-width="3"/>
+  </g>
+
+  <!-- Acentos -->
+  <rect x="80" y="70" width="46" height="3" fill="#d90429"/>
+  <rect x="848" y="404" width="3" height="46" fill="#d90429"/>
+</svg>

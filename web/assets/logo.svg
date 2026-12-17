@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SENTINELA">
+  <defs>
+    <linearGradient id="sg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset=".55" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M32 3.5 55 12v17.4C55 44.9 45.6 55.6 32 60.5 18.4 55.6 9 44.9 9 29.4V12L32 3.5Z" fill="url(#glow)" stroke="url(#sg)" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3.1" fill="#67e8f9"/>
+  <path d="M22.5 32a9.5 9.5 0 0 1 19 0" fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+  <path d="M26.6 32a5.4 5.4 0 0 1 10.8 0" fill="none" stroke="#a5f3fc" stroke-width="2" stroke-linecap="round" opacity=".95"/>
+  <path d="M32 32 43.5 20.5" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="44.7" cy="19.3" r="2.6" fill="#c4b5fd"/>
+  <path d="M32 41.5v7" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  <circle cx="32" cy="51" r="1.7" fill="#22d3ee"/>
+</svg>

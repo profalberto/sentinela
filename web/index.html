@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="author" content="InforSegNetwork — Antônio Alberto Sena dos Santos">
+  <meta name="description" content="SENTINELA · Rede &amp; Ativos — inventário, mapa de rede e helpdesk. Desenvolvido pela InforSegNetwork.">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>SENTINELA · Rede &amp; Ativos — Dona Novinha</title>
+  <script src="/static/js/theme.js?v=30"></script>
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/assets/dona-novinha-64.png?v=30">
+  <link rel="apple-touch-icon" href="/static/assets/dona-novinha-192.png?v=30">
+  <link rel="stylesheet" href="/static/css/styles.css?v=30">
+</head>
+<body class="is-loading">
+
+<!-- =====================================================================
+     Sprite de ícones (SVG inline, zero dependências externas)
+     ===================================================================== -->
+<svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v6c0 5-3.4 8.8-8 10.5C7.4 20.8 4 17 4 12V6l8-3.5Z"/><path d="m8.5 12 2.4 2.5 4.6-5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2.5 9 4.8-9 4.8-9-4.8 9-4.8Z"/><path d="m3 12.2 9 4.8 9-4.8"/><path d="m3 17 9 4.8 9-4.8"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.6 18h6.8M18 8.6v6.8M7.9 16.1 16.1 7.9"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.1 4.9A10 10 0 1 1 4.9 19.1"/><path d="M15.5 8.5A5 5 0 1 1 8.5 15.5"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="1.1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 8-8M16 4l4 4M14 6l4 4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.2A10.9 10.9 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-2.9 3.6M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a11 11 0 0 0 4.4-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16 9.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 5 14L17 12h4"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a16 16 0 0 1 20 0"/><path d="M5.5 12a11 11 0 0 1 13 0"/><path d="M9 15.5a6 6 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 3l20 20"/><path d="M8.5 8.6A16 16 0 0 1 22 8.5M2 8.5a16 16 0 0 1 3.8-2.3"/><path d="M5.5 12a11 11 0 0 1 5-2.7M18.5 12a11 11 0 0 0-3.2-1.9"/><path d="M9 15.5a6 6 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7" cy="7" r="1.4"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v9"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 10.5h6"/></symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M7 12h10"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 20h3v1M20 18v-1"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7.5h10.5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2Z"/><path d="m15.5 10 5.5-3v10l-5.5-3"/><circle cx="8" cy="12" r="2.2"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="2"/><path d="M2 19.5h20l-1.4-2.2a2 2 0 0 0-1.7-1H5.1a2 2 0 0 0-1.7 1L2 19.5Z"/></symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="13" rx="2"/><path d="M8 21h8M12 16.5V21"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.6"/><path d="M10.8 18.5h2.4"/></symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="2.6"/><path d="M10.8 18.5h2.4"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h4M11 17.5h4"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/><path d="M17 12h.01"/></symbol>
+    <symbol id="i-router" viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 17.5h.01M11 17.5h.01"/><path d="M12 14V9"/><path d="M7.5 6.5a6.4 6.4 0 0 1 9 0"/><path d="M9.8 8.8a3 3 0 0 1 4.4 0"/></symbol>
+    <symbol id="i-switch" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11h.01M10 11h.01M14 11h.01M18 11h.01M6 14h12"/></symbol>
+    <symbol id="i-nobreak" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="m13 6-4.5 7H13l-2 5"/><path d="M8 22h8"/></symbol>
+    <symbol id="i-generic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2.5 9 4.8v9.4l-9 4.8-9-4.8V7.3l9-4.8Z"/><path d="M3 7.3l9 4.8 9-4.8M12 12.1v9.4"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2.5"/><path d="m7 8 4 4-4 4M13 16h4"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7Z"/><path d="M9 7v10M15 7v10"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5 8.8 8.8 0 1 0 20.5 14.6Z"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m6 9-1.5 3L6 15"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v10H3z"/><path d="M14 10h4.2l2.8 3.2v3.3H14z"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="18" cy="18.5" r="1.8"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3v18l2.5-1.6L10 21l2-1.6L14 21l2.5-1.6L19 21V3l-2.5 1.6L14 3l-2 1.6L10 3 7.5 4.6 5 3Z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9.5" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.4 12.2h11.6L21 7H6"/></symbol>
+    <symbol id="i-money" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.6 8.4 9.2 9.2 0 0 1-4.1-1L3 20.5l1.6-4.9a9.2 9.2 0 0 1-1-4.1A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21.5 2.5-9.4 19-2.6-7.5-7.5-2.6 19.5-8.9Z"/><path d="M21.5 2.5 9.5 14"/></symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m20.4 11.6-8.9 8.9a5.4 5.4 0 0 1-7.6-7.6l9.6-9.6a3.6 3.6 0 0 1 5.1 5.1l-9.4 9.4a1.8 1.8 0 0 1-2.6-2.6l8.7-8.7"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><circle cx="8.5" cy="9" r="1.8"/><path d="m3.5 17 5.2-5.2a2 2 0 0 1 2.8 0L21 21"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/><path d="m5.5 4.5-2.5 8.5M18.5 4.5l2.5 8.5"/><path d="M8 4.5h8L18.5 13"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="12.5" width="4" height="6" rx="1.6"/><rect x="17.5" y="12.5" width="4" height="6" rx="1.6"/><path d="M20 18.5v.5a3 3 0 0 1-3 3h-4"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.9L3 17.9a2.1 2.1 0 0 0 3 3l5.7-5.7a4.5 4.5 0 0 0 5.9-6l-2.9 2.9-2.9-2.9 2.9-2.9Z"/></symbol>
+    <symbol id="i-user-check" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.8"/><path d="M2.5 21v-1a6.5 6.5 0 0 1 6.5-6.5h1.5"/><path d="m15.5 17.5 2.2 2.2 4.3-4.7"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7.5" y="12" width="3.2" height="5" rx="1"/><rect x="13" y="8" width="3.2" height="9" rx="1"/><rect x="18.5" y="5" width="3.2" height="12" rx="1"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/><path d="m19 15 .9 2.3L22 18l-2.1.7L19 21l-.9-2.3L16 18l2.1-.7L19 15Z"/><path d="m5 15 .7 1.8L7.5 17l-1.8.7L5 19.5l-.7-1.8L2.5 17l1.8-.2L5 15Z"/></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6Z"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6M19 5.5l1.5 1.5"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.7 2.7L16 9.2"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.2"/><path d="M5.5 15.5H4.8A1.8 1.8 0 0 1 3 13.7V4.8A1.8 1.8 0 0 1 4.8 3h8.9a1.8 1.8 0 0 1 1.8 1.8v.7"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 4v16M8 4 4.5 7.5M8 4l3.5 3.5"/><path d="M16 20V4M16 20l3.5-3.5M16 20l-3.5-3.5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l1-8Z"/></symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></symbol>
+    <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="m12 2.5 2.6 1.9 3.2-.2.9 3.1 2.5 2-1.3 2.9 1.3 2.9-2.5 2-.9 3.1-3.2-.2L12 21.5l-2.6-1.9-3.2.2-.9-3.1-2.5-2L4.1 11 2.8 8.1l2.5-2 .9-3.1 3.2.2L12 2.5Z"/><path d="m8.5 11.5 2.3 2.3 4.7-4.7"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<!-- =====================================================================
+     Tela de login
+     ===================================================================== -->
+<section id="login-screen" class="login-screen">
+  <div class="login-grid">
+    <div class="login-brand">
+      <div class="brand-lockup">
+        <img class="brand-logo" src="/static/assets/dona-novinha.png" alt="Supermercado Dona Novinha">
+        <div class="brand-words">
+          <span class="brand-name">Dona Novinha</span>
+          <span class="brand-sub">SENTINELA · REDE &amp; ATIVOS</span>
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <img src="/static/assets/sentinela-login.svg?v=30" alt="Sentinela: escudo com cadeado protegendo a rede, com satélite e o rio Amazonas ao fundo" width="960" height="540" decoding="async">
+        <figcaption class="hero-caption">Sentinela · rede protegida e monitorada</figcaption>
+      </figure>
+
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse-dot"></span> CENTRAL DE REDE E ATIVOS</span>
+        <p class="hero-lead">Inventário, descoberta automática, mapa vivo da rede e helpdesk em um único lugar. Acesso restrito à equipe de TI.</p>
+        <ul class="hero-features">
+          <li><span class="feature-icon"><svg><use href="#i-radar"/></svg></span><div><strong>Descoberta automática</strong><small>Varredura ICMP, ARP e portas</small></div></li>
+          <li><span class="feature-icon"><svg><use href="#i-map"/></svg></span><div><strong>Mapa interativo</strong><small>Ativos online e offline</small></div></li>
+          <li><span class="feature-icon"><svg><use href="#i-shield"/></svg></span><div><strong>Acesso controlado</strong><small>Perfis admin e técnico</small></div></li>
+        </ul>
+      </div>
+
+      <div class="login-foot">
+        <span class="company-badge"><span class="dot"></span>SUPERMERCADO DONA NOVINHA</span>
+        <span>Itacoatiara — Amazonas · Uso interno</span>
+      </div>
+    </div>
+
+    <div class="login-panel">
+      <form id="login-form" class="login-card" autocomplete="on">
+        <div class="login-card-top">
+          <span class="chip chip-cyan">ACESSO RESTRITO</span>
+          <div class="signal-bars" title="Sistema disponível"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <h2>Bem-vindo de volta</h2>
+        <p class="login-sub">Autentique-se para acessar a central de rede e ativos.</p>
+
+        <label class="field">
+          <span class="field-label">Usuário</span>
+          <div class="input-wrap">
+            <svg class="input-icon" aria-hidden="true"><use href="#i-user"/></svg>
+            <input id="login-user" name="username" type="text" placeholder="seu.usuario" autocomplete="username" required autofocus>
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Senha</span>
+          <div class="input-wrap">
+            <svg class="input-icon" aria-hidden="true"><use href="#i-lock"/></svg>
+            <input id="login-pass" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+            <button class="input-action" id="toggle-pass" type="button" aria-label="Mostrar senha">
+              <svg><use href="#i-eye"/></svg>
+            </button>
+          </div>
+        </label>
+
+        <div id="login-error" class="form-error" role="alert" hidden></div>
+
+        <button class="btn btn-primary btn-block btn-login" type="submit" id="login-submit">
+          <span>Entrar na central</span>
+          <svg class="btn-arrow"><use href="#i-arrow-right"/></svg>
+        </button>
+
+        <div class="demo-hint">
+          <button type="button" id="demo-toggle" class="demo-toggle" aria-expanded="false">
+            <span><svg><use href="#i-key"/></svg> Credenciais iniciais</span>
+            <svg class="chev"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div id="demo-box" class="demo-box" hidden>
+            <button type="button" class="demo-account" data-username="admin" data-password="admin123">
+              <span class="demo-avatar">AD</span>
+              <span><strong>Administrador</strong><small>Acesso total ao sistema</small></span>
+              <code>admin / admin123</code>
+            </button>
+            <button type="button" class="demo-account" data-username="tecnico" data-password="tecnico123">
+              <span class="demo-avatar alt">TI</span>
+              <span><strong>Equipe de TI</strong><small>Operação e inventário</small></span>
+              <code>tecnico / tecnico123</code>
+            </button>
+            <p class="demo-note">Troque as senhas após o primeiro acesso, em Configurações.</p>
+          </div>
+        </div>
+
+        <p class="login-legal"><svg><use href="#i-shield"/></svg> Ambiente interno. Toda atividade é registrada na auditoria.</p>
+        <div class="login-credit">
+          <span>Desenvolvido por <strong>InforSegNetwork</strong> · CNPJ 27.065.914/0001-97</span>
+          <span>Antônio Alberto Sena dos Santos · <a href="mailto:inforsegnetwork@gmail.com">inforsegnetwork@gmail.com</a></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     Aplicação
+     ===================================================================== -->
+<div id="app" class="app-shell hidden">
+  <div class="ambient" aria-hidden="true"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="sidebar-brand" href="#/dashboard">
+      <img src="/static/assets/dona-novinha.png" alt="Supermercado Dona Novinha" class="brand-logo small">
+      <div class="brand-words">
+        <span class="brand-name">Dona Novinha</span>
+        <span class="brand-sub">SENTINELA · REDE &amp; ATIVOS</span>
+      </div>
+    </a>
+
+    <div class="company-pill">
+      <span class="company-mark">DN</span>
+      <div class="company-text">
+        <strong id="sidebar-company">Dona Novinha</strong>
+        <small id="sidebar-unit">Itacoatiara · AM</small>
+      </div>
+      <span class="live-dot" title="Sistema online"></span>
+    </div>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <span class="nav-label">Operação</span>
+      <a class="nav-item" href="#/dashboard" data-route="dashboard" title="Painel">
+        <svg><use href="#i-grid"/></svg><span>Painel</span>
+      </a>
+      <a class="nav-item" href="#/assets" data-route="assets" title="Ativos">
+        <svg><use href="#i-layers"/></svg><span>Ativos</span><span class="nav-count" id="nav-assets-count"></span>
+      </a>
+      <a class="nav-item" href="#/map" data-route="map" title="Mapa da rede">
+        <svg><use href="#i-map"/></svg><span>Mapa da rede</span>
+      </a>
+      <a class="nav-item" href="#/discovery" data-route="discovery" title="Descoberta">
+        <svg><use href="#i-radar"/></svg><span>Descoberta</span>
+      </a>
+      <a class="nav-item" href="#/tools" data-route="tools" title="Ferramentas de rede">
+        <svg><use href="#i-terminal"/></svg><span>Ferramentas</span>
+      </a>
+
+      <span class="nav-label">Suprimentos</span>
+      <a class="nav-item" href="#/suppliers" data-route="suppliers" title="Fornecedores de TI">
+        <svg><use href="#i-truck"/></svg><span>Fornecedores</span>
+      </a>
+      <a class="nav-item" href="#/purchases" data-route="purchases" title="Histórico de compras">
+        <svg><use href="#i-receipt"/></svg><span>Compras</span>
+      </a>
+
+      <span class="nav-label">Helpdesk</span>
+      <a class="nav-item" href="#/chamados" data-route="chamados" title="Chamados de TI">
+        <svg><use href="#i-ticket"/></svg><span>Chamados</span><span class="nav-count" id="nav-tickets-count"></span>
+      </a>
+      <a class="nav-item" href="#/agenda" data-route="agenda" title="Agenda do dia">
+        <svg><use href="#i-calendar-check"/></svg><span>Agenda</span>
+      </a>
+
+      <span class="nav-label admin-only">Administração</span>
+      <a class="nav-item admin-only" href="#/users" data-route="users" title="Usuários">
+        <svg><use href="#i-users"/></svg><span>Usuários</span>
+      </a>
+      <a class="nav-item" href="#/settings" data-route="settings" title="Configurações">
+        <svg><use href="#i-settings"/></svg><span>Configurações</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="icon-btn desktop-only sidebar-collapse-btn" id="sidebar-collapse" data-sidebar-toggle type="button" title="Recolher menu lateral" aria-label="Recolher menu lateral">
+        <svg><use href="#i-panel"/></svg>
+      </button>
+      <div class="sys-status">
+        <span class="radar-mini" aria-hidden="true"><i></i></span>
+        <div>
+          <strong>Monitoramento</strong>
+          <small id="scan-indicator">Sistema em espera</small>
+        </div>
+      </div>
+      <div class="user-card" id="user-card">
+        <span class="avatar" id="user-avatar">AD</span>
+        <div class="user-meta">
+          <strong id="user-name">Administrador</strong>
+          <small id="user-role">Administrador</small>
+        </div>
+        <button class="icon-btn ghost" id="account-btn" type="button" title="Minha conta" aria-label="Minha conta">
+          <svg><use href="#i-key"/></svg>
+        </button>
+        <button class="icon-btn ghost" id="logout-btn" type="button" title="Sair" aria-label="Sair">
+          <svg><use href="#i-logout"/></svg>
+        </button>
+      </div>
+      <div class="sidebar-credit" title="InforSegNetwork · CNPJ 27.065.914/0001-97 · inforsegnetwork@gmail.com">
+        <span>Desenvolvido por <strong>InforSegNetwork</strong></span>
+        <small>SENTINELA v1.0</small>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-main">
+    <header class="topbar">
+      <button class="icon-btn mobile-only" id="menu-btn" type="button" aria-label="Abrir menu">
+        <svg><use href="#i-menu"/></svg>
+      </button>
+      <button class="icon-btn desktop-only" id="sidebar-toggle" data-sidebar-toggle type="button" aria-label="Recolher menu lateral" title="Recolher menu lateral">
+        <svg><use href="#i-panel"/></svg>
+      </button>
+      <div class="page-heading">
+        <span id="page-eyebrow">Painel</span>
+        <h2 id="page-title">Visão geral</h2>
+      </div>
+      <div class="topbar-actions">
+        <form class="searchbox" id="global-search" role="search">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="global-search-input" type="search" placeholder="Buscar ativo, IP, MAC..." aria-label="Buscar ativos">
+          <kbd>↵</kbd>
+        </form>
+        <div class="live-chip" id="live-clock"><span class="pulse-dot"></span><span id="live-time">--:--</span></div>
+        <button class="icon-btn cmd-trigger" id="command-btn" type="button" aria-label="Abrir paleta de comandos" title="Paleta de comandos (Ctrl+K)">
+          <svg><use href="#i-command"/></svg>
+          <span class="cmd-trigger-kbd">Ctrl K</span>
+        </button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Ativar tema escuro" title="Ativar tema escuro">
+          <svg id="theme-toggle-icon"><use href="#i-moon"/></svg>
+        </button>
+        <div class="notif-wrap">
+          <button class="icon-btn" id="notif-btn" type="button" aria-label="Alertas" aria-expanded="false">
+            <svg><use href="#i-bell"/></svg>
+            <span class="badge hidden" id="notif-badge">0</span>
+          </button>
+          <div class="popover notif-panel hidden" id="notif-panel">
+            <div class="popover-head"><strong>Alertas da rede</strong><span id="notif-count" class="tag">0</span></div>
+            <div id="notif-list" class="notif-list"></div>
+            <a href="#/dashboard" class="popover-foot">Ver todos no painel <svg><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="drawer-root"></div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+<noscript><div class="noscript">O SENTINELA precisa de JavaScript habilitado para funcionar.</div></noscript>
+<script type="module" src="/static/js/app.js?v=30"></script>
+</body>
+</html>
