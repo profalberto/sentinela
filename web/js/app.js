@@ -493,6 +493,17 @@ function applyTheme(theme, persist = false) {
   }
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', value === 'dark' ? '#121212' : '#ffffff');
+  const loginButton = document.getElementById('login-theme-toggle');
+  if (loginButton) {
+    const loginLabel = value === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro';
+    loginButton.setAttribute('aria-label', loginLabel);
+    loginButton.setAttribute('title', loginLabel);
+    loginButton.setAttribute('aria-pressed', String(value === 'dark'));
+    const loginUse = loginButton.querySelector('use');
+    if (loginUse) loginUse.setAttribute('href', value === 'dark' ? '#i-sun' : '#i-moon');
+    const loginText = loginButton.querySelector('.login-theme-label');
+    if (loginText) loginText.textContent = value === 'dark' ? 'Tema claro' : 'Tema escuro';
+  }
   if (persist) {
     try { localStorage.setItem(THEME_KEY, value); } catch { /* noop */ }
   }
@@ -537,6 +548,9 @@ function bindChrome() {
   applyTheme(currentTheme());
   applySidebar(currentSidebar());
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+  });
+  document.getElementById('login-theme-toggle')?.addEventListener('click', () => {
     applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
   });
   document.querySelectorAll('[data-sidebar-toggle]').forEach((button) => {

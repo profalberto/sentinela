@@ -10,10 +10,10 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>SENTINELA · Rede &amp; Ativos — Dona Novinha</title>
-  <script src="/static/js/theme.js?v=30"></script>
-  <link rel="icon" type="image/png" sizes="64x64" href="/static/assets/dona-novinha-64.png?v=30">
-  <link rel="apple-touch-icon" href="/static/assets/dona-novinha-192.png?v=30">
-  <link rel="stylesheet" href="/static/css/styles.css?v=30">
+  <script src="/static/js/theme.js?v=31"></script>
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/assets/dona-novinha-64.png?v=31">
+  <link rel="apple-touch-icon" href="/static/assets/dona-novinha-192.png?v=31">
+  <link rel="stylesheet" href="/static/css/styles.css?v=31">
 </head>
 <body class="is-loading">
 
@@ -122,6 +122,18 @@
      Tela de login
      ===================================================================== -->
 <section id="login-screen" class="login-screen">
+  <div class="login-aurora" aria-hidden="true">
+    <span class="aurora-blob blob-a"></span>
+    <span class="aurora-blob blob-b"></span>
+    <span class="aurora-blob blob-c"></span>
+    <span class="aurora-blob blob-d"></span>
+  </div>
+
+  <button id="login-theme-toggle" class="login-theme-toggle" type="button" aria-label="Ativar tema escuro" title="Ativar tema escuro" aria-pressed="false">
+    <svg class="login-theme-icon" aria-hidden="true"><use href="#i-moon"/></svg>
+    <span class="login-theme-label">Tema escuro</span>
+  </button>
+
   <div class="login-grid">
     <div class="login-brand">
       <div class="brand-lockup">
@@ -132,20 +144,131 @@
         </div>
       </div>
 
-      <figure class="hero-figure">
-        <img src="/static/assets/sentinela-login.svg?v=30" alt="Sentinela: escudo com cadeado protegendo a rede, com satélite e o rio Amazonas ao fundo" width="960" height="540" decoding="async">
-        <figcaption class="hero-caption">Sentinela · rede protegida e monitorada</figcaption>
-      </figure>
-
       <div class="hero-copy">
         <span class="eyebrow"><span class="pulse-dot"></span> CENTRAL DE REDE E ATIVOS</span>
+        <h1>Rede protegida,<br><span class="hero-highlight">visão total.</span></h1>
         <p class="hero-lead">Inventário, descoberta automática, mapa vivo da rede e helpdesk em um único lugar. Acesso restrito à equipe de TI.</p>
-        <ul class="hero-features">
-          <li><span class="feature-icon"><svg><use href="#i-radar"/></svg></span><div><strong>Descoberta automática</strong><small>Varredura ICMP, ARP e portas</small></div></li>
-          <li><span class="feature-icon"><svg><use href="#i-map"/></svg></span><div><strong>Mapa interativo</strong><small>Ativos online e offline</small></div></li>
-          <li><span class="feature-icon"><svg><use href="#i-shield"/></svg></span><div><strong>Acesso controlado</strong><small>Perfis admin e técnico</small></div></li>
-        </ul>
       </div>
+
+      <div class="hero-stage" role="img" aria-label="Sentinela: escudo com cadeado protegendo uma rede de dispositivos conectados, com radar ativo">
+        <span class="hero-orbit orbit-one" aria-hidden="true"></span>
+        <span class="hero-orbit orbit-two" aria-hidden="true"></span>
+        <svg class="hero-scene" viewBox="0 0 560 430" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="loginCoreGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity=".46"/>
+              <stop offset="48%" stop-color="#ffd166" stop-opacity=".22"/>
+              <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="loginShieldFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#ffe2d2"/>
+            </linearGradient>
+            <linearGradient id="loginShieldCore" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#520a18"/>
+              <stop offset="100%" stop-color="#1f0308"/>
+            </linearGradient>
+            <linearGradient id="loginSweep" x1="280" y1="215" x2="390" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fde68a" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#67e8f9" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <circle cx="280" cy="215" r="168" fill="url(#loginCoreGlow)"/>
+
+          <circle class="scene-halo halo-outer" cx="280" cy="215" r="168"/>
+          <circle class="scene-halo halo-mid" cx="280" cy="215" r="128"/>
+          <circle class="scene-ring ring-a" cx="280" cy="215" r="198"/>
+          <circle class="scene-ring ring-b" cx="280" cy="215" r="154"/>
+          <circle class="scene-ring ring-c" cx="280" cy="215" r="104"/>
+
+          <g class="radar-sweep">
+            <path d="M280 215 L280 17 A198 198 0 0 1 451.3 116.3 Z" fill="url(#loginSweep)"/>
+            <line class="sweep-line" x1="280" y1="215" x2="280" y2="17"/>
+          </g>
+
+          <ellipse class="scene-orbit" cx="280" cy="215" rx="236" ry="96" transform="rotate(-15 280 215)"/>
+
+          <g class="scene-links">
+            <line x1="280" y1="215" x2="108" y2="118"/>
+            <line x1="280" y1="215" x2="452" y2="102"/>
+            <line x1="280" y1="215" x2="486" y2="246"/>
+            <line x1="280" y1="215" x2="372" y2="356"/>
+            <line x1="280" y1="215" x2="188" y2="356"/>
+            <line x1="280" y1="215" x2="76" y2="248"/>
+          </g>
+
+          <g class="orbit-runner runner-a"><circle cx="280" cy="39" r="4.5"/></g>
+          <g class="orbit-runner runner-b"><circle cx="280" cy="67" r="3.5"/></g>
+
+          <g class="scene-sparks">
+            <circle class="scene-spark spark-1" cx="146" cy="58" r="2.2"/>
+            <circle class="scene-spark spark-2" cx="500" cy="148" r="2.6"/>
+            <circle class="scene-spark spark-3" cx="428" cy="404" r="2"/>
+            <circle class="scene-spark spark-4" cx="70" cy="332" r="2.4"/>
+            <circle class="scene-spark spark-5" cx="318" cy="42" r="1.8"/>
+          </g>
+
+          <g class="scene-node node-cyan" transform="translate(108 118)">
+            <circle class="node-halo" r="30"/>
+            <circle class="node-pulse" r="22"/>
+            <circle class="node-disc" r="22"/>
+            <use href="#i-desktop" x="-10.5" y="-10.5" width="21" height="21"/>
+          </g>
+          <g class="scene-node node-amber" transform="translate(452 102)">
+            <circle class="node-halo" r="30"/>
+            <circle class="node-pulse" r="22"/>
+            <circle class="node-disc" r="22"/>
+            <use href="#i-wifi" x="-10.5" y="-10.5" width="21" height="21"/>
+          </g>
+          <g class="scene-node node-emerald" transform="translate(486 246)">
+            <circle class="node-halo" r="30"/>
+            <circle class="node-pulse" r="22"/>
+            <circle class="node-disc" r="22"/>
+            <use href="#i-server" x="-10.5" y="-10.5" width="21" height="21"/>
+          </g>
+          <g class="scene-node node-rose" transform="translate(372 356)">
+            <circle class="node-halo" r="30"/>
+            <circle class="node-pulse" r="22"/>
+            <circle class="node-disc" r="22"/>
+            <use href="#i-camera" x="-10.5" y="-10.5" width="21" height="21"/>
+          </g>
+          <g class="scene-node node-violet" transform="translate(188 356)">
+            <circle class="node-halo" r="30"/>
+            <circle class="node-pulse" r="22"/>
+            <circle class="node-disc" r="22"/>
+            <use href="#i-phone" x="-10.5" y="-10.5" width="21" height="21"/>
+          </g>
+          <g class="scene-node node-sky" transform="translate(76 248)">
+            <circle class="node-halo" r="30"/>
+            <circle class="node-pulse" r="22"/>
+            <circle class="node-disc" r="22"/>
+            <use href="#i-printer" x="-10.5" y="-10.5" width="21" height="21"/>
+          </g>
+
+          <g class="core-shield">
+            <circle class="core-pulse pulse-1" cx="280" cy="215" r="68"/>
+            <circle class="core-pulse pulse-2" cx="280" cy="215" r="68"/>
+            <g class="core-float">
+              <path class="shield-body" d="M280 136 L366 167 V222 C366 268 331 301 280 319 C229 301 194 268 194 222 V167 Z"/>
+              <path class="shield-inner" d="M280 156 L347 180 V223 C347 258 320 284 280 299 C240 284 213 258 213 223 V180 Z"/>
+              <path class="lock-shackle" d="M262 222v-15a18 18 0 0 1 36 0v15"/>
+              <rect class="lock-body" x="251" y="219" width="58" height="50" rx="10"/>
+              <circle class="lock-dot" cx="280" cy="239" r="6.5"/>
+              <rect class="lock-key" x="277" y="242" width="6" height="14" rx="3"/>
+            </g>
+          </g>
+        </svg>
+        <span class="hero-chip chip-live" aria-hidden="true"><span class="pulse-dot"></span> Monitoramento ativo</span>
+        <span class="hero-chip chip-node-left" aria-hidden="true"><svg><use href="#i-wifi"/></svg> Rede monitorada</span>
+        <span class="hero-chip chip-node-right" aria-hidden="true"><svg><use href="#i-shield"/></svg> Dados protegidos</span>
+      </div>
+
+      <ul class="hero-features">
+        <li class="feature-cyan"><span class="feature-icon"><svg><use href="#i-radar"/></svg></span><div><strong>Descoberta automática</strong><small>Varredura ICMP, ARP e portas</small></div></li>
+        <li class="feature-amber"><span class="feature-icon"><svg><use href="#i-map"/></svg></span><div><strong>Mapa interativo</strong><small>Ativos online e offline</small></div></li>
+        <li class="feature-emerald"><span class="feature-icon"><svg><use href="#i-shield"/></svg></span><div><strong>Acesso controlado</strong><small>Perfis admin e técnico</small></div></li>
+      </ul>
 
       <div class="login-foot">
         <span class="company-badge"><span class="dot"></span>SUPERMERCADO DONA NOVINHA</span>
@@ -156,7 +279,7 @@
     <div class="login-panel">
       <form id="login-form" class="login-card" autocomplete="on">
         <div class="login-card-top">
-          <span class="chip chip-cyan">ACESSO RESTRITO</span>
+          <span class="chip chip-cyan"><svg aria-hidden="true"><use href="#i-lock"/></svg>ACESSO RESTRITO</span>
           <div class="signal-bars" title="Sistema disponível"><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <h2>Bem-vindo de volta</h2>
@@ -367,6 +490,6 @@
 <div id="toast-root" class="toast-root" aria-live="polite"></div>
 
 <noscript><div class="noscript">O SENTINELA precisa de JavaScript habilitado para funcionar.</div></noscript>
-<script type="module" src="/static/js/app.js?v=30"></script>
+<script type="module" src="/static/js/app.js?v=31"></script>
 </body>
 </html>
